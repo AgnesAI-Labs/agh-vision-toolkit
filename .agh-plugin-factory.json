@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "@anionex/agh-vision-toolkit",
+  "version": "0.1.55",
+  "canonicalId": "npm:@anionex/dsh-vision-toolkit@0.1.55",
+  "originRepo": "Anionex/dsh-vision-toolkit",
+  "sourceDigest": "sha256:6d1e27d3f5f670304dde688ae0d24307707e2294bf4e0623a509449f01ba2e05",
+  "candidateDigest": "sha256:39ef35fca00e1a6a6862dcb90f3a0f6e373bee9f36b48462c8ce8822acaac187",
+  "updatedAt": "2026-12-18T19:40:25.999Z"
+}

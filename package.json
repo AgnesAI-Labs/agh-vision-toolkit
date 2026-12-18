@@ -1,0 +1,73 @@
+{
+  "name": "@anionex/agh-vision-toolkit",
+  "version": "0.1.55",
+  "description": "视觉工具集：图片问答、OCR、元素定位、UI 还原素材提取、像素对比、取色与 HTML 截图。",
+  "keywords": [
+    "agnes-plugin",
+    "vision",
+    "ocr",
+    "grounding",
+    "ui-restoration",
+    "pixel-diff",
+    "screenshot"
+  ],
+  "homepage": "https://agent-vision.anionex.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anionex/dsh-vision-toolkit.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md",
+    "vendor",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "视觉工具集",
+          "summary": "给纯文本模型加上看图能力：图片问答、OCR、元素定位、像素对比、取色与 HTML 截图。",
+          "description": "本插件把上游视觉工具集（agent-vision-toolkit）的十个 CLI 封装成 AGH 工具，并附带 vision-skills 技能说明选哪个工具。看图类工具（glance / ground / detect / trace / 长截图 OCR）通过 VISION_BASE_URL、VISION_API_KEY、VISION_MODEL 三个环境变量连接任意 OpenAI 兼容或 Anthropic 兼容的视觉模型端点；其余工具（裁剪、像素对比、取色、前景提取、HTML 截图）完全本地离线运行。缺少视觉模型配置、Python 不可用或端点不可达时，工具返回可读的修复步骤而不是抛错。",
+          "locales": {
+            "en": {
+              "displayName": "Vision toolkit",
+              "summary": "Give a text-only model eyes: image Q&A, OCR, element grounding, pixel diff, color picking and HTML screenshots.",
+              "description": "Wraps the upstream agent-vision-toolkit CLIs as AGH tools and ships the vision-skills skill that explains which tool to pick. The vision-model tools (glance, ground, detect, trace, long-screenshot OCR) call any OpenAI- or Anthropic-compatible vision endpoint configured through VISION_BASE_URL, VISION_API_KEY and VISION_MODEL; crop, pixel diff, dominant colors, foreground extraction and HTML screenshots run fully offline. When the vision endpoint is unconfigured, Python is missing or the endpoint is unreachable, tools return readable repair steps instead of throwing."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ],
+    "metadata": {
+      "displayName": "视觉工具集",
+      "summary": "给纯文本模型加上看图能力：图片问答、OCR、元素定位、像素对比、取色与 HTML 截图。",
+      "description": "本插件把上游视觉工具集（agent-vision-toolkit）的十个 CLI 封装成 AGH 工具，并附带 vision-skills 技能说明选哪个工具。看图类工具通过 VISION_BASE_URL、VISION_API_KEY、VISION_MODEL 连接视觉模型端点；本地工具离线运行。缺少配置时返回可读修复步骤。",
+      "locales": {
+        "en": {
+          "displayName": "Vision toolkit",
+          "summary": "Give a text-only model eyes: image Q&A, OCR, element grounding, pixel diff, color picking and HTML screenshots.",
+          "description": "Wraps the upstream agent-vision-toolkit CLIs as AGH tools plus the vision-skills skill. Vision-model tools use VISION_BASE_URL / VISION_API_KEY / VISION_MODEL; local tools run offline and readable repair steps are returned when configuration is missing."
+        }
+      }
+    }
+  }
+}
